@@ -105,7 +105,7 @@ class Job:
         self.stopping.set()
         with self.lock:
             for process in self.processes:
-                process.terminate()
+                process.kill()  # a request to end is not heard by an ffmpeg that is stuck
 
     def _work(self) -> None:
         try:
