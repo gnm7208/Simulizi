@@ -1,0 +1,22 @@
+[project]
+name = "simulizi"
+description = "Turn a written story into a narrated, captioned film, on your own computer"
+version = "0.1.0"
+requires-python = ">=3.8"
+readme = "README.md"
+license = { text = "MIT" }
+
+[project.scripts]
+simulizi = "simulizi.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["simulizi"]
+package-data = { simulizi = ["web/*"] }
+
+[tool.ruff]
+line-length = 180
+target-version = "py38"
