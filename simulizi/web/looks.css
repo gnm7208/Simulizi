@@ -1,0 +1,64 @@
+/* The second look: a director's pinboard. Designed in Google Stitch. Nothing here applies to the classic look. */
+[data-look=pinboard] {
+  --page: #c99f6b; --sheet: #fffdf6; --ink: #24160b; --soft: #4a2e17; --line: #d8cbb2; --edge: #4a2e17;
+  --main: #9c1b1b; --main-ink: #fff; --link: #7a1212; --red: #9c1b1b; --red-bg: #fde3de; --good: #1c6b3f; --empty: #ece3d0;
+  --pin: #cf2b24; --string: #b3201c; --rule: #a9c3d8; --paper: #fffdf6; --speck: #8a5f33; --light: #e6c490;
+  --typed: 'Courier Prime', 'Courier 10 Pitch', 'Courier New', 'Liberation Mono', monospace;
+  background-color: var(--page);
+  background-image: radial-gradient(var(--speck) 1.1px, #0000 1.6px), radial-gradient(var(--light) 1.3px, #0000 1.8px), radial-gradient(var(--speck) .8px, #0000 1.3px), radial-gradient(var(--light) .9px, #0000 1.4px);
+  background-size: 37px 41px, 29px 31px, 17px 19px, 23px 13px; background-position: 3px 7px, 15px 21px, 9px 2px, 0 5px;
+}
+@media (prefers-color-scheme: dark) {
+  [data-look=pinboard] {
+    --page: #3a2715; --sheet: #241a11; --ink: #f7ecd9; --soft: #d6bf9f; --line: #5a4630; --edge: #b59770;
+    --main: #e0564c; --main-ink: #1c0b08; --link: #ffb3a8; --red: #ff9d92; --red-bg: #4a1a16; --good: #7fd3a1; --empty: #3b2d1e;
+    --pin: #e0564c; --string: #e0564c; --rule: #4a4a52; --paper: #2b2017; --speck: #20140a; --light: #543a21;
+  }
+}
+[data-look=pinboard] {
+  :is(.button, .film, .film video, .frame, dialog, input, select, textarea, #toast, progress, .sheet) { border-radius: 2px; }
+  h1, h2, .top input { font-family: Literata, Georgia, serif; font-weight: 800; }
+
+  /* A pin through the top of each card. */
+  .stories li, .scene, .new { position: relative; }
+  .stories li::before, .scene::before, .new::before {
+    content: ''; position: absolute; z-index: 1; top: -.45rem; left: 50%; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffffb8 0 14%, #0000 15%), var(--pin); box-shadow: 2px 4px 0 #0000003d;
+  }
+  /* Finished stories are photographs with a white edge. */
+  .stories { gap: 1.8rem 1.5rem; }
+  .stories a { grid-template-columns: 1fr; gap: .6rem; padding: .7rem .7rem 0; border: 0; border-radius: 0; background: var(--paper); box-shadow: 3px 5px 0 #0000002e; }
+  .stories :is(img, video, .blank) { width: 100%; height: 9rem; object-fit: cover; }
+  .stories div { padding: 0 .2rem .8rem; }
+  .stories li:nth-child(odd) { rotate: -1deg; }
+  .stories li:nth-child(even) { rotate: .9deg; }
+  .stories li:nth-child(3n + 2)::before { --pin: #1f6fb2; }
+  .stories li:nth-child(3n)::before { --pin: #2b8a4b; }
+
+  /* A new story is written on a lined sheet. */
+  .new { padding: 2rem 1.4rem 1.4rem; background: var(--paper); box-shadow: 4px 6px 0 #0000002e; }
+  .new .soft { color: var(--soft); }
+  .new textarea { border: 0; padding: 0 .4rem; background: repeating-linear-gradient(#0000 0 calc(1.84rem - 1px), var(--rule) 0 1.84rem) local; }
+
+  /* One card for each scene, and a red string from card to card. */
+  .sheet { border: 0; background: none; display: grid; gap: 2.2rem; }
+  .scene { border: 0; padding-top: 1.6rem; background: var(--paper); box-shadow: 4px 6px 0 #0000002e; }
+  .scene:nth-child(odd) { rotate: -.35deg; }
+  .scene:nth-child(even) { rotate: .35deg; }
+  .scene:not(:last-child)::after { content: ''; position: absolute; z-index: 1; top: calc(100% - .2rem); left: calc(50% + .5rem); width: 3px; height: 2.6rem; background: var(--string); rotate: 4deg; }
+  .number > span { display: inline-grid; place-items: center; width: 2.6rem; height: 2.3rem; border: 3px solid var(--string); border-radius: 48% 52% 55% 45% / 55% 46% 54% 45%; rotate: -5deg; color: var(--string); font-size: 1.3rem; }
+  .number small, .frame p { font-family: var(--typed); font-weight: 600; }
+  /* The picture is a print, held with two bits of tape. */
+  .shot { position: relative; }
+  .frame { border: .45rem solid #fff; outline: 1px solid #00000038; overflow: visible; }
+  .frame::before, .frame::after { content: ''; position: absolute; z-index: 1; top: -.95rem; left: -1rem; width: 2.6rem; height: 1rem; background: #f0dfa0d9; rotate: -38deg; }
+  .frame::after { left: auto; right: -1rem; rotate: 38deg; }
+  .says textarea { font-family: var(--typed); font-size: 1.1rem; }
+
+  .film { border: 0; box-shadow: 4px 6px 0 #0000002e; }
+  .button:not(.main, .plain) { border-color: var(--edge); background: var(--paper); }
+  .add { border: 0; }
+  .add .button.danger { background: var(--paper); text-decoration: underline; }
+  .bar { border-top: 3px solid var(--edge); }
+  @media (max-width: 44rem) { .number { align-items: center; } .scene { padding-top: 1.4rem; } }
+}

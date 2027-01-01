@@ -122,3 +122,6 @@ dialog::backdrop { background: rgb(8 9 16 / .72); }
   .top input { text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: no-preference) { .meter i { transition: transform 60ms linear; } .button { transition: transform 120ms ease-out; } .button:active:not(:disabled) { transform: scale(.98); } }
+
+/* The way to the other look, in the corner across from the name. */
+#look { position: absolute; top: 1.5rem; right: max(1.25rem, (100vw - 72rem) / 2 + 1.25rem); z-index: 1; min-height: 2.75rem; padding: .4rem .5rem; border: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }

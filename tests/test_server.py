@@ -41,7 +41,7 @@ def slug(ask) -> str:
 
 
 def test_the_page_and_its_parts(ask):
-    for path, kind in (("/", "text/html"), ("/app.js", "text/javascript"), ("/style.css", "text/css"), ("/icon.svg", "image/svg+xml"), ("/literata.woff2", "font/woff2")):
+    for path, kind in (("/", "text/html"), ("/app.js", "text/javascript"), ("/style.css", "text/css"), ("/look.js", "text/javascript"), ("/looks.css", "text/css"), ("/icon.svg", "image/svg+xml"), ("/literata.woff2", "font/woff2")):
         answer, _ = ask("GET", path)
         assert answer.status == 200
         assert answer.headers["Content-Type"].startswith(kind)

@@ -24,6 +24,12 @@ cd Simulizi && python3 -m simulizi
 
 The page opens at `http://localhost:5230`. Stories are kept in `~/Simulizi`, one folder each. Use `--folder` to keep them somewhere else.
 
+## A second look
+
+Press **Pinboard look** at the top of the page to redraw it as a cork pinboard: each scene is a pinned card, its picture is taped on, and a red string joins the cards. Press **Classic look** to go back. The
+classic look is the one you start with, and your choice is kept in the browser. It lives in `simulizi/web/looks.css` and `look.js`, and was
+designed with Google Stitch.
+
 ## What it does
 
 - **Reads scripts.** Plain paragraphs, or a markdown storyboard table with columns such as Time, Narration, Picture and On-screen text.
